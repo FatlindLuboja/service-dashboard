@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Service-Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Service-Dashboard</h1>
+      <p class="subtitle">Kunden & Aufträge – lokal gespeichert</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span id="openCount">0</span><small>Offen</small></div>
+      <div class="stat"><span id="progressCount">0</span><small>In Arbeit</small></div>
+      <div class="stat"><span id="doneCount">0</span><small>Erledigt</small></div>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Kunde anlegen</h2>
+      <form id="customerForm">
+        <input id="custName" placeholder="Name" required />
+        <input id="custCompany" placeholder="Firma" required />
+        <input id="custEmail" placeholder="E-Mail" required />
+        <button>Speichern</button>
+      </form>
+      <ul id="customerList"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Auftrag anlegen</h2>
+      <form id="orderForm">
+        <select id="orderCustomer"></select>
+        <input id="orderTitle" placeholder="Beschreibung" required />
+        <select id="orderStatus">
+          <option value="offen">offen</option>
+          <option value="in_bearbeitung">in Bearbeitung</option>
+          <option value="erledigt">erledigt</option>
+        </select>
+        <button>Speichern</button>
+      </form>
+      <ul id="orderList"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
